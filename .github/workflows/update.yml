@@ -11,7 +11,6 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'sources/config.json'
-      - 'sources/local.json5'
       - 'requirements.txt'
       - '.github/workflows/update.yml'
 
@@ -28,6 +27,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -47,4 +48,8 @@ jobs:
             exit 0
           fi
           git commit -m 'chore: update merged GKD subscription and health report'
+          git fetch origin main
+          if git diff --quiet HEAD^ origin/main -- . ':(exclude)README.md'; then
+            git rebase origin/main
+          fi
           git push origin HEAD:main
