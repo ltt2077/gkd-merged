@@ -1,6 +1,6 @@
 # ltt2077 的 GKD 合并订阅
 
-合并指定的三个在线源和上传的 `gkd.json5`，保留原作者署名和来源快照。
+合并四个在线源，保留原作者署名和来源快照。
 
 ## 导入链接
 
@@ -24,12 +24,12 @@ https://cdn.jsdelivr.net/gh/ltt2077/gkd-merged@main/dist/gkd.json5
 
 | 优先级 | 来源 | 更新方式 |
 | --- | --- | --- |
-| 1 | 上传文件，ID 667，初始版本 575 | 固定保存在 `sources/local.json5`；由用户替换 |
+| 1 | [Lin-arm](https://github.com/Lin-arm/GKD_subscription)，ID 667 | 每日同步，沿用命名空间 1 |
 | 2 | [AIsouler](https://github.com/AIsouler/GKD_subscription) | 每日请求原始 URL；作者已停止维护 |
 | 3 | [ganlinte](https://github.com/ganlinte/GKD-subscription) | 每日请求指定的 npmmirror URL |
 | 4 | [梦念逍遥](https://github.com/MengNianxiaoyao/gkd-subscription) | 每日请求指定的 npmmirror URL |
 
-完整 URL 及固定命名空间见 `sources/config.json`。上传文件的 `supportUri` 指向 [Lin-arm/GKD_subscription](https://github.com/Lin-arm/GKD_subscription)，本项目不会擅自用该仓库的最新文件覆盖用户上传的版本。
+完整 URL 及固定命名空间见 `sources/config.json`。原上传文件 `sources/local.json5`（v575）仅作归档，不参与合并。在线源失败时沿用 `sources/cache/linarm.json` 中最近成功同步的版本。
 
 ## 去重原则
 
@@ -46,7 +46,7 @@ https://cdn.jsdelivr.net/gh/ltt2077/gkd-merged@main/dist/gkd.json5
 
 GitHub Actions 的 `Update GKD subscription` 工作流配置为每天 **北京时间 / 新加坡时间 04:23**（UTC 前一天 20:23）运行；GitHub 的定时任务可能延迟。也可在 Actions 页面点击 `Run workflow`。
 
-首次提交脚本或修改本地补充规则时，`push` 也会触发。流程先运行测试，再拉取源、合并、校验，最后提交 `dist/` 和 `sources/cache/`。
+首次提交脚本或修改来源配置时，`push` 也会触发。流程先运行测试，再拉取源、合并、校验，最后提交 `dist/` 和 `sources/cache/`。
 
 - 单个源下载失败最多尝试三次，然后沿用最近一次有效快照，在报告和运行日志中警告，不会悄悄丢掉该源的规则。
 - 没有有效快照、订阅 ID 变化或结构校验失败时拒绝发布。源版本回退或规则数骤减超过 50% 时使用旧快照，需人工检查后更新缓存。
